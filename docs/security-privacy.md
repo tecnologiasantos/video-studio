@@ -1,0 +1,45 @@
+# Security & privacy · Segurança e privacidade
+
+How the Estúdio de Vídeo keeps its keys, content and usage under control. Questions: **support@tecnologiasantos.com**.
+
+🇧🇷 *Versão em português logo abaixo.*
+
+## Keys and access
+
+| | |
+|---|---|
+| **Keys stay on the server** | Azure, Anthropic and GitHub keys are Worker secrets. The page never receives them. |
+| **Password on every call** | Every API route except the status check requires the studio password, compared in constant time. |
+| **Sign out** | The password can be remembered in the browser for convenience and removed with one click on shared computers. |
+| **Least-privilege GitHub token** | Fine-grained, limited to one repository, with *Contents: read and write* only, and an expiry date. |
+| **No keys in the repository** | Configuration that is not secret lives in `wrangler.jsonc`; secrets are set only in the Cloudflare dashboard. |
+
+## Content
+
+- The studio handles **marketing content only**: briefs, captions, product screenshots and music. It does not process personal data of candidates or customers.
+- Uploaded images are resized in the browser before upload; files are limited by type and size (images up to 6 MB, music up to 12 MB).
+- Narration audio is cached **in the user's browser**, not on the server.
+- The script validator rejects **prices** in any caption or line of narration, by house rule.
+
+## Costs and limits
+
+- Narration uses the **Azure Speech free tier (F0)**: when the monthly character limit is reached, Azure refuses new requests instead of charging.
+- A **usage panel** shows the month's voice characters against that limit (with warnings from 75 %), and the tokens and estimated cost of AI scripts.
+- Voices already generated are reused from cache and do not count again.
+
+## AI providers
+
+- **Claude (Anthropic)** receives the brief, languages, formats and the names of uploaded images, and returns the script.
+- **Azure Speech** receives only the text to be spoken and the voice settings.
+
+---
+
+## Segurança e privacidade (PT)
+
+- **Chaves só no servidor**: as chaves do Azure, da Anthropic e do GitHub são segredos do Worker; a página nunca as recebe.
+- **Senha em toda chamada**, comparada em tempo constante; botão **Sair** apaga a senha guardada no navegador.
+- **Token do GitHub mínimo**: fine-grained, só um repositório, só *Contents*, com data de validade.
+- **Só conteúdo de marketing**: pedidos, legendas, prints do produto e músicas. Nenhum dado pessoal de candidatos ou clientes.
+- **Limites de arquivo**: imagens até 6 MB (reduzidas no navegador) e músicas até 12 MB.
+- **Sem preços**: o validador recusa preços em legendas e na narração.
+- **Custos sob controle**: voz no plano grátis F0 do Azure (ao passar do limite, o Azure recusa em vez de cobrar) e painel de consumo com caracteres do mês e custo estimado dos roteiros.
