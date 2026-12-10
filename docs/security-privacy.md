@@ -8,7 +8,7 @@ How the Estúdio de Vídeo keeps its keys, content and usage under control. Ques
 
 | | |
 |---|---|
-| **Keys stay on the server** | Azure, Anthropic and GitHub keys are Worker secrets. The page never receives them. |
+| **Keys stay on the server** | Azure, Anthropic, GitHub and Runway keys are Worker secrets. The page never receives them. |
 | **Password on every call** | Every API route except the status check requires the studio password, compared in constant time. |
 | **Sign out** | The password can be remembered in the browser for convenience and removed with one click on shared computers. |
 | **Least-privilege GitHub token** | Fine-grained, limited to one repository, with *Contents: read and write* only, and an expiry date. |
@@ -26,20 +26,22 @@ How the Estúdio de Vídeo keeps its keys, content and usage under control. Ques
 - Narration uses the **Azure Speech free tier (F0)**: when the monthly character limit is reached, Azure refuses new requests instead of charging.
 - A **usage panel** shows the month's voice characters against that limit (with warnings from 75 %), and the tokens and estimated cost of AI scripts.
 - Voices already generated are reused from cache and do not count again.
+- **Runway** (optional) is prepaid with API credits: the studio shows the estimated cost and current balance before every generation, asks for confirmation, and the panel shows credits used per model. With no credits, Runway refuses instead of charging.
 
 ## AI providers
 
 - **Claude (Anthropic)** receives the brief, languages, formats and the names of uploaded images, and returns the script.
 - **Azure Speech** receives only the text to be spoken and the voice settings.
+- **Runway** (optional) receives the shot description (and the chosen image, for image-to-video), the text to narrate or the sound description.
 
 ---
 
 ## Segurança e privacidade (PT)
 
-- **Chaves só no servidor**: as chaves do Azure, da Anthropic e do GitHub são segredos do Worker; a página nunca as recebe.
+- **Chaves só no servidor**: as chaves do Azure, da Anthropic, do GitHub e do Runway são segredos do Worker; a página nunca as recebe.
 - **Senha em toda chamada**, comparada em tempo constante; botão **Sair** apaga a senha guardada no navegador.
 - **Token do GitHub mínimo**: fine-grained, só um repositório, só *Contents*, com data de validade.
 - **Só conteúdo de marketing**: pedidos, legendas, prints do produto e músicas. Nenhum dado pessoal de candidatos ou clientes.
 - **Limites de arquivo**: imagens até 6 MB (reduzidas no navegador) e músicas até 12 MB.
 - **Sem preços**: o validador recusa preços em legendas e na narração.
-- **Custos sob controle**: voz no plano grátis F0 do Azure (ao passar do limite, o Azure recusa em vez de cobrar) e painel de consumo com caracteres do mês e custo estimado dos roteiros.
+- **Custos sob controle**: voz no plano grátis F0 do Azure (ao passar do limite, o Azure recusa em vez de cobrar) e painel de consumo com caracteres do mês e custo estimado dos roteiros. O **Runway** (opcional) é pré-pago em créditos: o estúdio mostra o custo e o saldo antes de cada geração e pede confirmação.

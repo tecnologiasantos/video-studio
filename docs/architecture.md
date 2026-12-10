@@ -24,7 +24,8 @@ flowchart TB
     Browser -- "HTTPS + studio password" --> API
     API -- "SSML" --> Azure["🗣️ Azure Speech<br/>neural TTS"]
     API -- "brief → JSON script" --> Claude["🤖 Claude API"]
-    API -- "fine-grained token" --> GH[("GitHub repository<br/>projetos/*.json<br/>projetos/imagens · musicas")]
+    API -- "fine-grained token" --> GH[("GitHub repository<br/>projetos/*.json<br/>imagens · musicas · clipes · efeitos")]
+    API -. "optional: clips, voice, sound" .-> RW["🎞️ Runway API<br/>Gen-4.5 · Gen-4 Turbo<br/>ElevenLabs"]
 ```
 
 ## The project file
@@ -37,7 +38,8 @@ Every video is one JSON file in `projetos/`. It holds the brief, languages, form
 2. **Narration** — each scene's spoken text, after pronunciation rules, goes to Azure Speech as SSML (voice, rate, pitch, style, pauses). Audio comes back to the browser, is trimmed and cached; scene timing follows the real length of the voice.
 3. **Mix** — an offline Web Audio graph places voices, generated or uploaded music (starting on the first frame), synced effects and ducking; the result is measured with BS.1770 gating and normalised to the loudness target with a look-ahead peak limiter.
 4. **Render** — every frame is drawn on a canvas and encoded with WebCodecs (H.264, AAC), then muxed into MP4. Where the browser lacks AAC, a WebAssembly encoder is loaded once. Browsers without WebCodecs fall back to real-time recording.
-5. **Outputs** — MP4 per language and format, `.srt` captions from the same timeline, a PNG cover from any frame, and a ZIP with everything plus the project file.
+5. **Optional Runway media** — clips (text-to-video or image-to-video), ElevenLabs narration and ambient sound go through the Worker to the Runway API. The browser sees the estimated cost first; long video tasks are polled every few seconds (and resumed if the page reloads). Finished files are downloaded by the Worker right away — Runway's own links expire — and committed to `projetos/clipes/` or `projetos/efeitos/`. Credits used are recorded once per task.
+6. **Outputs** — MP4 per language and format, `.srt` captions from the same timeline, a PNG cover from any frame, and a ZIP with everything plus the project file.
 
 ## Deployment
 
@@ -47,4 +49,4 @@ The repository is connected to Cloudflare Workers Builds: each push to `main` de
 
 ## Resumo em português
 
-O estúdio é uma página HTML e um Worker pequeno da Cloudflare. O Worker guarda os segredos e fala com o Azure Speech (voz), o Claude (roteiro) e o GitHub (projetos, imagens, músicas e versões). O navegador faz o trabalho pesado: desenha as cenas, mixa o áudio (voz, música desde o primeiro quadro, efeitos, ducking e loudness) e codifica o MP4 com WebCodecs. Cada vídeo é um arquivo `projetos/<nome>.json`; salvar é um commit, então qualquer versão pode ser reaberta e o mesmo arquivo sempre gera o mesmo vídeo. Cada push na `main` publica o Worker; salvamentos do estúdio não disparam publicação.
+O estúdio é uma página HTML e um Worker pequeno da Cloudflare. O Worker guarda os segredos e fala com o Azure Speech (voz), o Claude (roteiro), o GitHub (projetos, imagens, músicas, clipes, sons e versões) e, se ligado, o Runway (clipes com IA, voz ElevenLabs e som ambiente, sempre com custo mostrado antes). O navegador faz o trabalho pesado: desenha as cenas, mixa o áudio (voz, música desde o primeiro quadro, efeitos, ducking e loudness) e codifica o MP4 com WebCodecs. Cada vídeo é um arquivo `projetos/<nome>.json`; salvar é um commit, então qualquer versão pode ser reaberta e o mesmo arquivo sempre gera o mesmo vídeo. Cada push na `main` publica o Worker; salvamentos do estúdio não disparam publicação.

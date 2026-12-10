@@ -3,6 +3,14 @@
 What changed in the Estúdio de Vídeo, newest first.
 O que mudou no Estúdio de Vídeo, do mais novo para o mais antigo.
 
+## v1.3 — December 2026 · dezembro de 2026
+**AI clips and audio with Runway (optional) · Clipes e áudio com IA pelo Runway (opcional)**
+- 🎞️ **AI clip scene**: describe a shot and generate it with Gen-4.5 (text) or Gen-4 Turbo (from an image), 2–10 s, or upload your own MP4. · **Cena Clipe IA**, gerada por texto ou imagem, ou com vídeo próprio.
+- 🗣️ **ElevenLabs narration** via Runway as an alternative voice engine. · **Narração ElevenLabs** como segundo motor de voz.
+- 🌆 **Ambient sound** generated from a description, looped under music and voice; saved sounds can be played or deleted in the Voice and audio step. · **Som ambiente** gerado por descrição, com lista de sons salvos.
+- 💳 **Cost before every generation** and confirmation; **usage panel** with live balance and credits per model. · **Custo antes de gerar** e **painel** com saldo e créditos por modelo.
+- 🧭 **When to use it** guides inside the studio, so paid generation is used only where it adds value. · **Guias de quando usar** dentro do estúdio.
+
 ## v1.2 — December 2026 · dezembro de 2026
 **Media, outputs and control · Mídia, saídas e controle**
 - 🖼️ **Product screens and logos** uploaded from the studio and kept in the repository; click the thumbnail to set where the cursor clicks; the AI script uses them. · **Telas do produto e logos** enviadas pelo estúdio, com ponto de clique do cursor.

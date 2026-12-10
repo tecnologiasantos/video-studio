@@ -13,6 +13,7 @@
   <img alt="Built on" src="https://img.shields.io/badge/built%20on-Cloudflare%20Workers-F38020">
   <img alt="Voice" src="https://img.shields.io/badge/voice-Azure%20Speech-0078D4">
   <img alt="Script" src="https://img.shields.io/badge/script-Claude-D97757">
+  <img alt="Generative media" src="https://img.shields.io/badge/AI%20clips%20%26%20audio-Runway-5B2EFF">
   <img alt="Encoding" src="https://img.shields.io/badge/encoding-WebCodecs%20in%20the%20browser-2E7D32">
 </p>
 
@@ -38,6 +39,7 @@ Short product videos were taking a designer, a narrator and an editor — and ev
 - **Neural narration** — Azure Speech voices per language (and per scene, when you need a second voice).
 - **Always captioned, never silent** — captions on every scene, and music plus an opening sound from the very first frame.
 - **Rendered in the browser** — frame by frame with WebCodecs (H.264 + AAC), faster than real time. No render servers.
+- **Generative clips and audio, when they pay off** — optional Runway integration for cinematic AI clips (Gen-4.5 / Gen-4 Turbo), ElevenLabs narration and ambient sound, always with the cost shown before generating.
 - **Reproducible** — script, voice, music, quality, colours and pronunciation live in `projetos/<name>.json`, versioned in Git.
 
 ## The five steps
@@ -48,6 +50,18 @@ Short product videos were taking a designer, a narrator and an editor — and ev
 | <img src="assets/image-scene.png" alt="Image scene with a click point"> **Real product screens**<br>Upload screenshots and logos; click the thumbnail to set where the animated cursor clicks. The AI script uses them too. | <img src="assets/voice.png" alt="Step 3: voice and audio"> **3 · Voice and audio**<br>Neural voice per language, speed, pitch, speaking style, voice file quality and pronunciation rules. |
 | <img src="assets/music.png" alt="Music and effects"> **Music and effects**<br>Generated soundtrack at any tempo or your own MP3; synced sound effects; music ducks under the voice; loudness mastered to a target (−14 to −23 LUFS). | <img src="assets/quality.png" alt="Step 4: quality"> **4 · Quality**<br>720p to 4K, 24/30/60 fps, video and audio bitrate, caption position and size, brand colours. |
 | <img src="assets/export.png" alt="Step 5: generate and export"> **5 · Generate and export**<br>Narration per scene (cached), house-rules checklist, MP4 per language and format, `.srt` captions, PNG cover and a single ZIP. | <img src="assets/safe-area.png" alt="Safe-area guide for Reels"> **Safe area for Reels**<br>In 9:16 the content and captions stay clear of the areas covered by the Reels/Shorts interface; the preview shows the guide. |
+
+## Optional: AI clips and audio with Runway
+
+Animated scenes cover most product videos for free. When a shot needs real-world footage — an office at golden hour, a team at work — the studio can generate it with the **Runway API**, and the same key unlocks **ElevenLabs voices** and **ambient sound**.
+
+| | |
+|---|---|
+| <img src="assets/runway-clip.png" alt="AI clip scene: prompt, text or image mode, duration and estimated cost before generating"> **AI clip scene**<br>Describe the shot, pick text-only (Gen-4.5) or from an uploaded image (Gen-4 Turbo), 2–10 s. The estimated cost and current balance appear before anything is generated, and a confirmation is required. Clips are saved to the repository and rendered into the MP4 like any other scene. | <img src="assets/runway-usage.png" alt="Usage panel with Runway balance and credits per model"> **Usage you can see**<br>Live balance, credits used this month per model (from Runway's own report) and what went through the studio. A built-in guide explains when Runway is worth it and when the free animated scenes are enough. |
+
+- **ElevenLabs narration** as an alternative voice engine (multilingual, generated four scenes at a time).
+- **Ambient sound** generated from a description and looped under the music and voice.
+- Long generations keep running if the page is closed and resume on return.
 
 <p align="center">
   <img src="assets/frame-16x9.png" alt="A 16:9 frame: ranking with evidence" width="640"><br>
@@ -62,13 +76,15 @@ flowchart LR
     A["✍️ Brief<br/>what, for whom,<br/>tone, length"] --> B["🤖 Claude<br/>scenes, captions,<br/>audio mood"]
     B --> C["📝 Review in the studio<br/>edit, reorder,<br/>add product screens"]
     C --> D["🗣️ Azure Speech<br/>neural voice<br/>per scene"]
+    C -.->|optional| R["🎞️ Runway<br/>AI clips · ElevenLabs<br/>voice · ambience"]
+    R -.-> E
     D --> E["🎚️ Browser mix<br/>music · effects ·<br/>ducking · loudness"]
     E --> F["🎬 Browser render<br/>canvas + WebCodecs<br/>H.264 + AAC"]
     F --> G["📦 MP4 · SRT · PNG<br/>per language<br/>and format"]
     C -.->|save| H[("Git repository<br/>projetos/*.json<br/>images · music")]
 ```
 
-A **Cloudflare Worker** serves the page and a small API: it checks the studio password, calls Azure Speech and Claude with keys that never leave the server, counts usage, and saves projects, images and music to the repository through the GitHub API. Everything heavy — animation, audio mixing and video encoding — runs in the browser.
+A **Cloudflare Worker** serves the page and a small API: it checks the studio password, calls Azure Speech, Claude and (optionally) Runway with keys that never leave the server, counts usage, and saves projects, images, music, clips and sounds to the repository through the GitHub API. Everything heavy — animation, audio mixing and video encoding — runs in the browser.
 
 More detail in [docs/architecture.md](docs/architecture.md).
 
@@ -84,9 +100,10 @@ More detail in [docs/architecture.md](docs/architecture.md).
 | **Before / after** | The old value struck through, the new one revealed |
 | **Phone** | A notification and a mobile screen |
 | **Image** | A real product screen with slow zoom and a clicking cursor |
+| **AI clip** | A Runway-generated (or uploaded) video shot, full frame, with an optional title |
 | **Closing** | Brand, badge and call to action |
 
-All scenes adapt to 16:9, 9:16, 1:1 and 4:5, and every one of them carries captions.
+All ten scene types adapt to 16:9, 9:16, 1:1 and 4:5, and every one of them carries captions.
 
 ## House rules, checked before export
 
@@ -100,10 +117,11 @@ All scenes adapt to 16:9, 9:16, 1:1 and 4:5, and every one of them carries capti
 - **Cloudflare Workers** with static assets, and a **Durable Object** (SQLite) that counts voice characters and script tokens per month.
 - **Azure Speech** (neural TTS, free F0 tier) for narration, through SSML with prosody, styles and pauses.
 - **Claude** writes and repairs the script as validated JSON (up to three attempts).
+- **Runway API** (optional) for Gen-4.5 / Gen-4 Turbo clips, ElevenLabs text-to-speech and sound effects, with balance and per-model usage in the panel.
 - **Canvas 2D + WebCodecs + MP4 muxing** in the browser; a WebAssembly AAC encoder is loaded only where the browser has none (Chrome on Linux).
 - **GitHub API** with a fine-grained token limited to one repository, for projects, images, music and version history.
-- **Usage panel** showing the month's voice characters against the free tier and the estimated script cost.
-- **Automated tests** for the project schema, SSML and month handling; a local mode with fake Azure and GitHub services for end-to-end runs.
+- **Usage panel** showing the month's voice characters against the free tier, the estimated script cost and Runway credits.
+- **Automated tests** for the project schema, SSML and month handling; a local mode with fake Azure, GitHub and Runway services for end-to-end runs.
 
 ## Status
 
