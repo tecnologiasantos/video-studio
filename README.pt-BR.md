@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Descreva o vídeo em palavras simples → receba um MP4 narrado e legendado em 16:9 e 9:16, em PT, EN e ES.</b><br>
+  <b>Descreva o vídeo em palavras simples → receba um MP4 narrado e legendado em 16:9 e 9:16, em PT, EN e ES → publique no YouTube depois de revisar.</b><br>
   O estúdio de vídeo da <a href="https://tecnologiasantos.com">Tecnologia Santos</a>, usado para produzir os vídeos do <a href="https://github.com/tecnologiasantos/mre-ai">MRE·AI</a>.
 </p>
 
@@ -15,6 +15,7 @@
   <img alt="Roteiro" src="https://img.shields.io/badge/roteiro-Claude-D97757">
   <img alt="Mídia gerativa" src="https://img.shields.io/badge/clipes%20e%20%C3%A1udio%20IA-Runway-5B2EFF">
   <img alt="Codificação" src="https://img.shields.io/badge/codifica%C3%A7%C3%A3o-WebCodecs%20no%20navegador-2E7D32">
+  <img alt="Publicação" src="https://img.shields.io/badge/publica%C3%A7%C3%A3o-YouTube-FF0000">
 </p>
 
 <p align="center">
@@ -39,7 +40,8 @@ Vídeos curtos de produto exigiam designer, locutor e editor, e cada troca de te
 - **Narração neural** — vozes do Azure Speech por idioma (e por cena, quando é preciso uma segunda voz).
 - **Sempre legendado, nunca mudo** — legendas em todas as cenas, e música e som de abertura desde o primeiro quadro.
 - **Gerado no navegador** — quadro a quadro com WebCodecs (H.264 + AAC), mais rápido que o tempo real, sem servidores de renderização.
-- **Clipes e áudio com IA, quando compensa** — integração opcional com o Runway para clipes cinematográficos (Gen-4.5 / Gen-4 Turbo), narração ElevenLabs e som ambiente, sempre mostrando o custo antes de gerar.
+- **Clipes e áudio com IA, quando compensa** — integração opcional com o Runway para clipes cinematográficos (Gen-4.5, Gen-4 Turbo, Veo 3.1 Fast), narração ElevenLabs, música com IA e som ambiente, sempre mostrando o custo antes de gerar.
+- **Direto para o canal** — salve o vídeo exportado no Cloudflare R2 e publique no YouTube com título, descrição e tags escritos pela IA, thumbnail, legendas e a marcação de conteúdo de IA, tudo conferido numa tela de revisão antes.
 - **Reproduzível** — roteiro, voz, música, qualidade, cores e pronúncia ficam em `projetos/<nome>.json`, com versões no Git.
 
 ## Os cinco passos
@@ -49,7 +51,7 @@ Vídeos curtos de produto exigiam designer, locutor e editor, e cada troca de te
 | <img src="assets/describe.png" alt="Passo 1: descrever o vídeo"> **1 · Descrever**<br>Pedido em linguagem simples, duração, idiomas e formatos. Modelos prontos: Lançamento, Reels 15 s, Tutorial e Institucional. | <img src="assets/script.png" alt="Passo 2: revisar o roteiro"> **2 · Roteiro**<br>Cenas escritas pela IA, editáveis em cada idioma, com validação ao vivo e ordem por arrastar e soltar. |
 | <img src="assets/image-scene.png" alt="Cena de imagem com ponto de clique"> **Telas reais do produto**<br>Envie prints e logos e clique na miniatura para marcar onde o cursor animado clica. O roteiro da IA também usa as imagens. | <img src="assets/voice.png" alt="Passo 3: voz e áudio"> **3 · Voz e áudio**<br>Voz neural por idioma, velocidade, tom, estilo de fala, qualidade do arquivo de voz e regras de pronúncia. |
 | <img src="assets/music.png" alt="Música e efeitos"> **Música e efeitos**<br>Trilha gerada no andamento escolhido ou o seu MP3; efeitos sincronizados; a música abaixa sob a voz; volume final no alvo escolhido (−14 a −23 LUFS). | <img src="assets/quality.png" alt="Passo 4: qualidade"> **4 · Qualidade**<br>De 720p a 4K, 24/30/60 fps, taxa de bits de vídeo e áudio, posição e tamanho das legendas e cores da marca. |
-| <img src="assets/export.png" alt="Passo 5: gerar e exportar"> **5 · Gerar e exportar**<br>Narração por cena (com cache), checklist dos padrões da casa, MP4 por idioma e formato, legendas `.srt`, capa PNG e um ZIP com tudo. | <img src="assets/safe-area.png" alt="Guia de área segura para Reels"> **Área segura para Reels**<br>No 9:16 o conteúdo e as legendas ficam fora das áreas cobertas pela interface do Reels e do Shorts; a prévia mostra o guia. |
+| <img src="assets/export.png" alt="Passo 5: gerar e exportar"> **5 · Gerar e exportar**<br>Narração por cena (com cache), checklist dos padrões da casa, MP4 por idioma e formato, legendas `.srt`, capa PNG e um ZIP com tudo. **Salvar no R2** deixa o vídeo e as legendas prontos para publicar. | <img src="assets/safe-area.png" alt="Guia de área segura para Reels"> **Área segura para Reels**<br>No 9:16 o conteúdo e as legendas ficam fora das áreas cobertas pela interface do Reels e do Shorts; a prévia mostra o guia. |
 
 ## Opcional: clipes e áudio com IA pelo Runway
 
@@ -61,7 +63,39 @@ As cenas animadas resolvem a maior parte dos vídeos de produto sem custo. Quand
 
 - **Narração ElevenLabs** como motor de voz alternativo (multilíngue, gerada quatro cenas por vez).
 - **Som ambiente** gerado a partir de uma descrição, em laço por baixo da música e da voz.
+- Clipes **Veo 3.1 Fast** (com som opcional) e **música com IA** no lugar da trilha gerada.
 - Gerações longas continuam se a página for fechada e são retomadas na volta.
+
+## Novo na v1.4: publicar no YouTube pelo estúdio
+
+<p align="center">
+  <img src="assets/publish-youtube.gif" alt="A janela de publicação: sugestão da IA, thumbnail da prévia, legendas, tela de revisão e envio privado" width="800">
+  <br><sub>Do vídeo salvo ao envio privado com thumbnail e legendas, numa janela só (execução local com canal simulado; o GIF não tem som).</sub>
+</p>
+
+Exporte o vídeo, clique em **Salvar no R2** e depois em **▶ Publicar no YouTube**, ao lado dele. Uma janela prepara tudo o que o canal precisa, mostra tudo numa tela de revisão e só então envia.
+
+| | |
+|---|---|
+| <img src="assets/publish-ai.png" alt="Janela de publicação com título, descrição e tags sugeridos pela IA"> **✦ Título, descrição e tags pela IA**<br>O Claude lê as cenas do projeto aberto e escreve no idioma do vídeo. Se a sugestão citar preço, volta para ser reescrita. Tudo continua editável. | <img src="assets/publish-extras.png" alt="Thumbnail do quadro da prévia, legendas e declaração de conteúdo de IA"> **Thumbnail, legendas e declarações**<br>Thumbnail do quadro atual da prévia ou uma imagem sua, convertida em JPEG de até 1280 px e 2 MB. O `.srt` salvo com o vídeo sobe como legenda. "Conteúdo alterado ou sintético" vem marcado, porque a narração e os avatares são de IA; "não é para crianças" vai sempre. |
+| <img src="assets/publish-review.png" alt="Tela de revisão com todos os campos antes do envio"> **Revisão antes de enviar**<br>Título, descrição, tags, categoria, idioma, visibilidade ou data agendada, thumbnail, legendas e declarações numa tela só. Envio público exige o botão "Confirmar e publicar como PÚBLICO". | <img src="assets/publish-done.png" alt="Envio concluído: privado, thumbnail aplicada, legendas enviadas"> **Pronto, com links**<br>O resultado e os links para o YouTube e o YouTube Studio. Se a thumbnail ou as legendas falharem, o vídeo continua publicado e a janela diz o que completar no Studio. |
+
+<p align="center">
+  <img src="assets/publish-flow-pt.png" alt="Do estúdio ao canal: estúdio, Cloudflare R2, conector do YouTube e YouTube; o mesmo conector atende o Claude por MCP" width="800">
+</p>
+
+- **Envio retomável** — o vídeo vai do R2 ao YouTube em partes de 32 MB; um envio interrompido continua de onde parou.
+- **Sem duplicar** — a lista de vídeos salvos marca o que já está no canal (✓ No YouTube), e publicar o mesmo arquivo de novo pede confirmação.
+- **Agendamento** — privado até a data escolhida (pelo menos 15 minutos à frente); depois o YouTube torna público.
+- **Um canal só** — o conector recusa qualquer conta Google que não seja a do canal da Tecnologia Santos, e nenhuma ferramenta ou botão apaga vídeo.
+- **Também pelo Claude** — o mesmo conector é um servidor MCP: depois do login do administrador (OAuth 2.1 com PKCE), o Claude lista os vídeos salvos e os do canal, envia, define thumbnail e adiciona a playlists, com toda escrita confirmada no chat.
+- **Prévias nunca publicam** — as prévias de pull request não têm ligação com o conector e salvam num bucket de teste separado.
+
+### Também na v1.4
+
+- **Legendas no tempo real da voz** — a narração é gerada frase por frase, então cada linha de legenda aparece no momento exato em que é falada.
+- **Visual novo** na interface do estúdio (os vídeos mantêm a própria tipografia).
+- Botões **Novo, Abrir e Excluir** projeto, com aviso antes de descartar alterações não salvas.
 
 <p align="center">
   <img src="assets/frame-16x9.png" alt="Quadro 16:9: ranking com evidências" width="640"><br>
@@ -82,9 +116,12 @@ flowchart LR
     E --> F["🎬 Geração no navegador<br/>canvas + WebCodecs<br/>H.264 + AAC"]
     F --> G["📦 MP4 · SRT · PNG<br/>por idioma<br/>e formato"]
     C -.->|salvar| H[("Repositório Git<br/>projetos/*.json<br/>imagens · músicas")]
+    G -->|Salvar no R2| S[("☁️ Cloudflare R2<br/>vídeo + .srt")]
+    S --> Y["📺 Conector do YouTube<br/>revisão · envio ·<br/>thumbnail · legendas"]
+    Y --> YT["▶️ Canal no YouTube"]
 ```
 
-Um **Worker da Cloudflare** serve a página e uma API pequena: confere a senha do estúdio, chama o Azure Speech, o Claude e (se ligado) o Runway com chaves que nunca saem do servidor, conta o consumo e salva projetos, imagens, músicas, clipes e sons no repositório pela API do GitHub. Todo o trabalho pesado (animação, mixagem e codificação do vídeo) roda no navegador.
+Um **Worker da Cloudflare** serve a página e uma API pequena: confere a senha do estúdio, chama o Azure Speech, o Claude e (se ligado) o Runway com chaves que nunca saem do servidor, conta o consumo e salva projetos, imagens, músicas, clipes e sons no repositório pela API do GitHub. Os vídeos prontos vão para um bucket R2 privado, e um Worker separado, o conector, publica no YouTube; o estúdio só fala com ele por um Service Binding interno. Todo o trabalho pesado (animação, mixagem e codificação do vídeo) roda no navegador.
 
 Mais detalhes em [docs/architecture.md](docs/architecture.md).
 
@@ -117,11 +154,13 @@ Os dez tipos de cena se adaptam a 16:9, 9:16, 1:1 e 4:5, e todas têm legendas.
 - **Cloudflare Workers** com arquivos estáticos e um **Durable Object** (SQLite) que conta caracteres de voz e tokens de roteiro por mês.
 - **Azure Speech** (voz neural, plano grátis F0) para a narração, via SSML com prosódia, estilos e pausas.
 - **Claude** escreve e corrige o roteiro como JSON validado (até três tentativas).
-- **API do Runway** (opcional) para clipes Gen-4.5 / Gen-4 Turbo, voz ElevenLabs e efeitos sonoros, com saldo e uso por modelo no painel.
+- **API do Runway** (opcional) para clipes Gen-4.5, Gen-4 Turbo e Veo 3.1 Fast, voz ElevenLabs, música e efeitos sonoros, com saldo e uso por modelo no painel.
 - **Canvas 2D + WebCodecs + MP4** no navegador; um codificador AAC em WebAssembly é carregado só onde o navegador não tem um (Chrome no Linux).
+- **Cloudflare R2** para os vídeos prontos e as legendas, num bucket privado.
+- **Conector do YouTube**: Worker separado com o login Google do canal, usado pelo estúdio por Service Binding e pelo Claude como servidor MCP; **YouTube Data API v3** para envio retomável, thumbnails e legendas.
 - **API do GitHub** com token restrito a um único repositório, para projetos, imagens, músicas e histórico de versões.
-- **Painel de consumo** com os caracteres de voz do mês contra o plano grátis o custo estimado dos roteiros e os créditos do Runway.
-- **Testes automáticos** do esquema do projeto, do SSML e da virada de mês; modo local com Azure, GitHub e Runway simulados para testes de ponta a ponta.
+- **Painel de consumo** com os caracteres de voz do mês contra o plano grátis, o custo estimado dos roteiros e os créditos do Runway.
+- **Testes automáticos** do esquema do projeto, do SSML, da virada de mês e do conector do YouTube; modo local com Azure, GitHub e Runway simulados para testes de ponta a ponta.
 
 ## Situação
 
